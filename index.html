@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>집단 기억과 장소 애착: 상트페테르부르크와 홈베이스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --card: #fffdf9;
+      --text: #1e1b18;
+      --muted: #665e54;
+      --crimson: #8b1e24;
+      --navy: #1a2b4c;
+      --gold: #c5a059;
+      --gold-soft: #f7f1e3;
+      --border: #dfd5c3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      line-height: 1.65;
+      padding: 36px 16px 64px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #243b66 65%, #5c1922 100%);
+      color: #fffdf9;
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(26, 43, 76, 0.18);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 29px;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    header p {
+      color: #e6dfd2;
+      font-size: 15px;
+    }
+
+    .ornament {
+      margin-top: 16px;
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 0.35em;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--crimson);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(30, 27, 24, 0.06);
+    }
+
+    h2 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 21px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8f4ec;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--crimson);
+      background: #f3ebdc;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fffdf9;
+      border-color: var(--crimson);
+      box-shadow: 0 4px 12px rgba(139, 30, 36, 0.22);
+    }
+
+    .era-card {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .era-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.5);
+    }
+
+    .era-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .era-layout { grid-template-columns: 1fr; }
+    }
+
+    .photo-frame {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #e9e1d2;
+    }
+
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      height: 230px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #e9e1d2, #dcd1bc);
+      color: var(--navy);
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px dashed var(--gold);
+    }
+
+    .photo-fallback a {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
+
+    .photo-caption {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .era-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-box {
+      background: #fffdf9;
+      border: 1px solid #e2d5b8;
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .info-box .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .info-box .value {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .principle {
+      background: #f8f4ec;
+      border-left: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--navy);
+    }
+
+    .chart {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 54px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bar-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .bar-track {
+      height: 18px;
+      background: #ece5d8;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #dfd5c3;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--crimson));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-fill.gold {
+      background: linear-gradient(90deg, #b58d3d, var(--gold));
+    }
+
+    .bar-score {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--crimson);
+    }
+
+    .conclusion {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .con-box {
+      background: #faf6ee;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .con-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">САНКТ-ПЕТЕРБУРГ · 공동체 장소감 형성 프로젝트</div>
+      <h1>집단 기억과 장소 애착:<br />왜 같은 도시가 다르게 느껴질까?</h1>
+      <p>상트페테르부르크의 시대별 서사 변화와 우리 학교 홈베이스 평가 연결</p>
+      <div class="ornament">✦ ✦ ✦</div>
+    </header>
+
+    <!-- 5차시 -->
+    <section>
+      <h2>5차시 · 시대별 집단 기억과 장소감 도식화</h2>
+      <p class="section-desc">아래 시대를 눌러 같은 도시가 어떤 사진·기억·정서·정체성으로 달라졌는지 확인해 보세요.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showEra('imperial', this)">제정 러시아 시대</button>
+        <button class="tab-btn" onclick="showEra('soviet', this)">소련 시대 (레닌그라드)</button>
+        <button class="tab-btn" onclick="showEra('modern', this)">현대 러시아</button>
+      </div>
+
+      <div class="era-card">
+        <div class="era-title" id="eraTitle">제정 러시아 시대 — 제국의 수도</div>
+        <div class="era-layout">
+          <div class="photo-frame">
+            <img
+              id="eraImage"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/The_winter_Palace_(North_facade)_in_St._Petersburg_in_the_19th_century.jpg?width=900"
+              alt="제정 러시아 시대 겨울궁전 자료"
+              referrerpolicy="no-referrer"
+              onerror="handleImgError()"
+            />
+            <div class="photo-fallback" id="eraFallback">
+              <span id="fallbackText">외부 이미지를 불러오지 못했습니다.</span>
+              <a id="fallbackLink" href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Winter_Palace" target="_blank" rel="noopener noreferrer">위키미디어 자료 페이지 열기</a>
+            </div>
+            <div class="photo-caption" id="eraCaption">자료: 겨울궁전(19세기 북쪽 파사드, Wikimedia Commons)</div>
+          </div>
+
+          <div class="era-grid">
+            <div class="info-box">
+              <div class="label">핵심 서사 (집단 기억)</div>
+              <div class="value" id="eraMemory">표트르 대제가 건설한 서구화와 근대화의 창</div>
+            </div>
+            <div class="info-box">
+              <div class="label">형성된 정서 · 장소감</div>
+              <div class="value" id="eraEmotion">화려함, 선망, 엘리트 문화의 자부심</div>
+            </div>
+            <div class="info-box">
+              <div class="label">정체성 키워드</div>
+              <div class="value" id="eraIdentity">제국의 수도</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6차시 -->
+    <section>
+      <h2>6차시 · 원리 도출 및 학교 홈베이스 적용</h2>
+      <p class="section-desc">3차시 홈베이스 평가 점수(5점 만점)를 기억·서사 관점으로 재해석했습니다.</p>
+
+      <div class="principle">
+        핵심 원리: 물리적 공간 자체보다 <u>그곳에 어떤 기억과 서사를 공유했는지</u>가 장소 애착을 결정한다.
+      </div>
+
+      <div class="chart">
+        <div class="bar-row">
+          <div class="bar-label">접근성과 연결성</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          <div class="bar-score">5 / 5</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">편안함과 이미지</div>
+          <div class="bar-track"><div class="bar-fill gold" style="width: 80%;"></div></div>
+          <div class="bar-score">4 / 5</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">활용과 용도</div>
+          <div class="bar-track"><div class="bar-fill gold" style="width: 80%;"></div></div>
+          <div class="bar-score">4 / 5</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">사교성과 공동체</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          <div class="bar-score">5 / 5</div>
+        </div>
+      </div>
+
+      <div class="conclusion">
+        <div class="con-box">
+          <strong>같은 홈베이스, 다른 장소감</strong>
+          접근성(5)·사교성(5)이 높아 친구와 휴식·과제를 나누는 긍정적 기억이 쌓이기 좋은 공간이지만, 이용 목적에 따라 편안함(4)·활용도(4)를 느끼는 정도는 달라진다.
+        </div>
+        <div class="con-box">
+          <strong>개선 방향</strong>
+          이미 높은 공동체감을 살리면서, 휴식과 과제 구역을 가볍게 분리하고 소음·좌석 환경을 정돈하면 누구나 편안히 머무는 장소 애착이 더욱 높아진다.
+        </div>
+      </div>
+    </section>
+
+    <footer>연계 교과: 통합사회(지리) · 심리학 · 세계사</footer>
+  </div>
+
+  <script>
+    const eraData = {
+      imperial: {
+        title: "제정 러시아 시대 — 제국의 수도",
+        memory: "표트르 대제가 건설한 서구화와 근대화의 창",
+        emotion: "화려함, 선망, 엘리트 문화의 자부심",
+        identity: "제국의 수도",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_winter_Palace_(North_facade)_in_St._Petersburg_in_the_19th_century.jpg?width=900",
+        pageUrl: "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Winter_Palace",
+        caption: "자료: 겨울궁전(19세기 북쪽 파사드, Wikimedia Commons)"
+      },
+      soviet: {
+        title: "소련 시대 (레닌그라드) — 영웅 도시",
+        memory: "볼셰비키 혁명의 발상지, 900일 봉쇄 저항",
+        emotion: "비장함, 희생과 연대, 이념적 결속",
+        identity: "영웅 도시",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/RIAN_archive_306_Tanks_going_to_the_front.jpg?width=900",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:RIAN_archive_306_Tanks_going_to_the_front.jpg",
+        caption: "자료: 봉쇄기 레닌그라드 궁전 광장 기록 사진(RIAN archive, Wikimedia Commons)"
+      },
+      modern: {
+        title: "현대 러시아 — 예술·문학의 수도",
+        memory: "1991년 명칭 복원, 도스토옙스키·푸시킨 등 문학 유산",
+        emotion: "향수, 문화적 자부심, 복합적 애착",
+        identity: "예술·문학의 수도",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Church_of_the_Saviour_on_Spilled_Blood_(20956466968).jpg?width=900",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Saviour_on_Spilled_Blood_(20956466968).jpg",
+        caption: "자료: 피의 구세주 성당 전경(Wikimedia Commons)"
+      }
+    };
+
+    let currentKey = "imperial";
+
+    function handleImgError() {
+      const data = eraData[currentKey];
+      const img = document.getElementById("eraImage");
+      const fallback = document.getElementById("eraFallback");
+      const text = document.getElementById("fallbackText");
+      const link = document.getElementById("fallbackLink");
+
+      img.style.display = "none";
+      text.textContent = "네트워크 또는 보안 정책으로 이미지를 표시할 수 없습니다.";
+      link.href = data.pageUrl;
+      fallback.style.display = "flex";
+    }
+
+    function showEra(key, btn) {
+      currentKey = key;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const data = eraData[key];
+      document.getElementById("eraTitle").textContent = data.title;
+      document.getElementById("eraMemory").textContent = data.memory;
+      document.getElementById("eraEmotion").textContent = data.emotion;
+      document.getElementById("eraIdentity").textContent = data.identity;
+      document.getElementById("eraCaption").textContent = data.caption;
+
+      const img = document.getElementById("eraImage");
+      const fallback = document.getElementById("eraFallback");
+      fallback.style.display = "none";
+      img.style.display = "block";
+      img.src = data.image;
+    }
+  </script>
+</body>
+</html>
